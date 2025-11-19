@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - Café Aroma{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto;">
+    <h1 style="text-align: center; color: #3E2723; margin-bottom: 2rem;">Iniciar Sesión</h1>
+    
+    <form method="post" style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #5D4037;">Usuario:</label>
+            <input type="text" name="username" required 
+                   style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;"
+                   placeholder="Tu nombre de usuario">
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold; color: #5D4037;">Contraseña:</label>
+            <input type="password" name="password" required 
+                   style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;"
+                   placeholder="Tu contraseña">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+            Iniciar Sesión
+        </button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; color: #5D4037;">
+        ¿No tienes cuenta? 
+        <a href="{% url 'registro' %}" style="color: #8D6E63; font-weight: bold; text-decoration: none;">
+            Regístrate aquí
+        </a>
+    </p>
+</div>
+
+<style>
+    input:focus {
+        outline: none;
+        border-color: #8D6E63 !important;
+        box-shadow: 0 0 5px rgba(141, 110, 99, 0.3);
+    }
+    
+    .btn-primary {
+        background: #8D6E63;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: #5D4037;
+    }
+</style>
+{% endblock %}
